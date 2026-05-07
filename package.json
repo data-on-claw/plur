@@ -4,6 +4,7 @@
   "scripts": {
     "build": "pnpm -r build",
     "test": "vitest run",
+    "test:smoke": "vitest run packages/core/test/remote-smoke.test.ts",
     "test:watch": "vitest"
   },
   "devDependencies": {

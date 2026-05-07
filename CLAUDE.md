@@ -92,6 +92,17 @@ Install the MCP server locally and test with Claude Code:
 
 Then ask Claude to learn something, recall it, and check if injection works.
 
+### Production smoke tests
+
+```
+PLUR_REMOTE_TEST_URL=https://plur.datafund.io \
+PLUR_REMOTE_TEST_TOKEN=<token> \
+PLUR_REMOTE_TEST_SCOPE=group:plur/test/smoke \
+pnpm test:smoke
+```
+
+Runs a full roundtrip (append → getById → load → remove) against the live enterprise server. Skipped automatically when env vars are not set. Run after publishing to verify the deployment. All test engrams are tagged with a unique run ID and cleaned up in `afterAll`.
+
 ### Benchmarking a PR
 
 Two benchmark suites measure whether a change actually improves memory quality:
